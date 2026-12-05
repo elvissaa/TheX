@@ -40,6 +40,19 @@ target_compile_options(thex_ipc
         -Wpedantic
 )
 
+add_library(thex_core STATIC
+        src/core/service.cpp
+)
+
+target_link_libraries(thex_core PUBLIC thex_ipc)
+
+target_compile_options(thex_core
+        PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+)
+
 if(THEX_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)

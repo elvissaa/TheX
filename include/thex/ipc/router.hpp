@@ -1,4 +1,5 @@
 #pragma once
+#include <atomic>
 
 #include <cstddef>
 #include <cstdint>
@@ -36,10 +37,14 @@ namespace thex::ipc {
         // Closes all mailboxes; new messages and registrations are rejected.
         void shutdown();
 
+        // Returns a unique, non-zero message id.
+        [[nodiscard]] MessageId next_message_id() noexcept;
+
     private:
         mutable std::shared_mutex mutex_;
         std::unordered_map<ServiceId, std::shared_ptr<MessageQueue>> services_;
         bool shut_down_{false};
+        std::atomic<MessageId> next_message_id_{1};
     };
 
 }  // namespace thex::ipc

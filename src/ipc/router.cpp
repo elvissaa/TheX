@@ -85,5 +85,7 @@ void Router::shutdown() {
         entry.second->close();
     }
 }
-
+    MessageId Router::next_message_id() noexcept {
+    return next_message_id_.fetch_add(1, std::memory_order_relaxed);
+}
 }  // namespace thex::ipc
