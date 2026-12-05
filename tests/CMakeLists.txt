@@ -1,0 +1,3 @@
+add_executable(test_message_queue test_message_queue.cpp)
+target_link_libraries(test_message_queue PRIVATE thex_ipc)
+add_test(NAME message_queue COMMAND test_message_queue)
