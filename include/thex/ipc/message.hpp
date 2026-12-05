@@ -19,6 +19,7 @@ namespace thex::ipc {
         MessageId id{};
         ServiceId sender{};
         ServiceId recipient{};
+        MessageId correlation_id{};  // 0 = не ответ на запрос
 
         MessageType type{MessageType::Request};
 

@@ -13,6 +13,8 @@ add_library(thex_ipc STATIC
         src/ipc/message.cpp
         src/ipc/message_queue.cpp
 )
+find_package(Threads REQUIRED)
+target_link_libraries(thex_ipc PUBLIC Threads::Threads)
 
 target_include_directories(thex_ipc
         PUBLIC

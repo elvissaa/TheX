@@ -1,34 +1,42 @@
 #pragma once
 
-#include "thex/ipc/message.hpp"
-
+#include <condition_variable>
+#include <cstddef>
+#include <cstdint>
 #include <deque>
+#include <expected>
 #include <mutex>
 #include <optional>
-#include <cstddef>
+
+#include "thex/ipc/message.hpp"
 
 namespace thex::ipc {
 
+    enum class QueueError : std::uint8_t { InvalidMessage, Full, Closed };
+
     class MessageQueue {
     public:
+        explicit MessageQueue(std::size_t capacity = 1024);
 
-        [[nodiscard]]
-        bool enqueue(Message message);
+        [[nodiscard]] std::expected<void, QueueError> enqueue(Message message);
 
-        [[nodiscard]]
-        std::optional<Message> try_dequeue();
+        [[nodiscard]] std::optional<Message> try_dequeue();
 
-        [[nodiscard]]
-        std::size_t size() const;
+        // Блокируется, пока нет сообщения. nullopt = очередь закрыта и пуста.
+        [[nodiscard]] std::optional<Message> dequeue_wait();
 
-        [[nodiscard]]
-        bool empty() const;
+        void close();
+
+        [[nodiscard]] std::size_t size() const;
+
+        [[nodiscard]] bool empty() const;
 
     private:
-
         mutable std::mutex mutex_;
-
+        std::condition_variable cv_;
         std::deque<Message> queue_;
+        std::size_t capacity_;
+        bool closed_{false};
     };
 
-}
+}  // namespace thex::ipc
