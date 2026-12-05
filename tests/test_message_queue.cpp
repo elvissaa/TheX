@@ -25,7 +25,7 @@ static Message make(MessageId id) {
 }
 
 int main() {
-    // 1. Невалидное сообщение отклоняется
+    // 1. Invalid message is rejected
     {
         MessageQueue q;
         auto r = q.enqueue(Message{});
@@ -33,7 +33,7 @@ int main() {
         CHECK(r.error() == QueueError::InvalidMessage);
     }
 
-    // 2. Response без correlation_id невалиден
+    // 2. Response without correlation_id is invalid
     {
         Message m = make(1);
         m.type = MessageType::Response;
@@ -42,7 +42,7 @@ int main() {
         CHECK(m.is_valid());
     }
 
-    // 3. Лимит размера
+    // 3. Capacity limit
     {
         MessageQueue q(2);
         CHECK(q.enqueue(make(1)).has_value());
@@ -52,7 +52,7 @@ int main() {
         CHECK(r.error() == QueueError::Full);
     }
 
-    // 4. Порядок FIFO
+    // 4. FIFO order
     {
         MessageQueue q;
         for (MessageId i = 1; i <= 3; ++i) CHECK(q.enqueue(make(i)).has_value());
@@ -63,7 +63,7 @@ int main() {
         CHECK(!q.try_dequeue().has_value());
     }
 
-    // 5. close(): ожидающий поток просыпается, enqueue отклоняется
+    // 5. close(): waiting thread wakes up, enqueue is rejected
     {
         MessageQueue q;
         std::thread t([&] { CHECK(!q.dequeue_wait().has_value()); });
@@ -74,7 +74,7 @@ int main() {
         CHECK(!r.has_value() && r.error() == QueueError::Closed);
     }
 
-    // 6. Много производителей, один потребитель
+    // 6. Many producers, one consumer
     {
         constexpr int kProducers = 4;
         constexpr int kPerProducer = 1000;

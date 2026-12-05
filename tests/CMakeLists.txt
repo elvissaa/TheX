@@ -1,3 +1,6 @@
 add_executable(test_message_queue test_message_queue.cpp)
 target_link_libraries(test_message_queue PRIVATE thex_ipc)
 add_test(NAME message_queue COMMAND test_message_queue)
+add_executable(test_router test_router.cpp)
+target_link_libraries(test_router PRIVATE thex_ipc)
+add_test(NAME router COMMAND test_router)

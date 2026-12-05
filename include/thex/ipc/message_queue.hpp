@@ -22,7 +22,7 @@ namespace thex::ipc {
 
         [[nodiscard]] std::optional<Message> try_dequeue();
 
-        // Блокируется, пока нет сообщения. nullopt = очередь закрыта и пуста.
+        // Blocks until a message arrives. nullopt = queue is closed and empty.
         [[nodiscard]] std::optional<Message> dequeue_wait();
 
         void close();

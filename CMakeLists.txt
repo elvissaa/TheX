@@ -23,6 +23,7 @@ find_package(Threads REQUIRED)
 add_library(thex_ipc STATIC
         src/ipc/message.cpp
         src/ipc/message_queue.cpp
+        src/ipc/router.cpp
 )
 
 target_include_directories(thex_ipc
