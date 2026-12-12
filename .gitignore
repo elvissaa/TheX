@@ -1,2 +1,41 @@
+# CLion
 .idea/
+
+# CMake build directories
 cmake-build-*/
+build/
+
+# Compiled files
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.exe
+*.out
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# IDE and editor
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*~
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
